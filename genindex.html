@@ -175,6 +175,7 @@
 <li class="toctree-l2"><a class="reference internal" href="generated/pfhedge.nn.EntropicLoss.html">EntropicLoss</a></li>
 <li class="toctree-l2"><a class="reference internal" href="generated/pfhedge.nn.EntropicRiskMeasure.html">EntropicRiskMeasure</a></li>
 <li class="toctree-l2"><a class="reference internal" href="generated/pfhedge.nn.ExpectedShortfall.html">ExpectedShortfall</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/pfhedge.nn.QuadraticCVaR.html">QuadraticCVaR</a></li>
 <li class="toctree-l2"><a class="reference internal" href="generated/pfhedge.nn.IsoelasticLoss.html">IsoelasticLoss</a></li>
 <li class="toctree-l2"><a class="reference internal" href="generated/pfhedge.nn.MultiLayerPerceptron.html">MultiLayerPerceptron</a></li>
 <li class="toctree-l2"><a class="reference internal" href="generated/pfhedge.nn.Naked.html">Naked</a></li>
@@ -194,6 +195,7 @@
 <li class="toctree-l2"><a class="reference internal" href="generated/pfhedge.nn.functional.entropic_risk_measure.html">pfhedge.nn.functional.entropic_risk_measure</a></li>
 <li class="toctree-l2"><a class="reference internal" href="generated/pfhedge.nn.functional.expected_shortfall.html">pfhedge.nn.functional.expected_shortfall</a></li>
 <li class="toctree-l2"><a class="reference internal" href="generated/pfhedge.nn.functional.value_at_risk.html">pfhedge.nn.functional.value_at_risk</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/pfhedge.nn.functional.quadratic_cvar.html">pfhedge.nn.functional.quadratic_cvar</a></li>
 <li class="toctree-l2"><a class="reference internal" href="generated/pfhedge.nn.functional.bs_european_price.html">pfhedge.nn.functional.bs_european_price</a></li>
 <li class="toctree-l2"><a class="reference internal" href="generated/pfhedge.nn.functional.bs_european_delta.html">pfhedge.nn.functional.bs_european_delta</a></li>
 <li class="toctree-l2"><a class="reference internal" href="generated/pfhedge.nn.functional.bs_european_gamma.html">pfhedge.nn.functional.bs_european_gamma</a></li>
@@ -237,6 +239,8 @@
 <li class="toctree-l2"><a class="reference internal" href="generated/pfhedge.instruments.BrownianStock.html">BrownianStock</a></li>
 <li class="toctree-l2"><a class="reference internal" href="generated/pfhedge.instruments.HestonStock.html">HestonStock</a></li>
 <li class="toctree-l2"><a class="reference internal" href="generated/pfhedge.instruments.LocalVolatilityStock.html">LocalVolatilityStock</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/pfhedge.instruments.MertonJumpStock.html">MertonJumpStock</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/pfhedge.instruments.RoughBergomiStock.html">RoughBergomiStock</a></li>
 <li class="toctree-l2"><a class="reference internal" href="generated/pfhedge.instruments.CIRRate.html">CIRRate</a></li>
 <li class="toctree-l2"><a class="reference internal" href="generated/pfhedge.instruments.VasicekRate.html">VasicekRate</a></li>
 <li class="toctree-l2"><a class="reference internal" href="generated/pfhedge.instruments.AmericanBinaryOption.html">AmericanBinaryOption</a></li>
@@ -254,6 +258,8 @@
 <li class="toctree-l2"><a class="reference internal" href="generated/pfhedge.stochastic.generate_heston.html">pfhedge.stochastic.generate_heston</a></li>
 <li class="toctree-l2"><a class="reference internal" href="generated/pfhedge.stochastic.generate_local_volatility_process.html">pfhedge.stochastic.generate_local_volatility_process</a></li>
 <li class="toctree-l2"><a class="reference internal" href="generated/pfhedge.stochastic.generate_vasicek.html">pfhedge.stochastic.generate_vasicek</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/pfhedge.stochastic.generate_merton_jump.html">pfhedge.stochastic.generate_merton_jump</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/pfhedge.stochastic.generate_rough_bergomi.html">pfhedge.stochastic.generate_rough_bergomi</a></li>
 <li class="toctree-l2"><a class="reference internal" href="generated/pfhedge.stochastic.randn_antithetic.html">pfhedge.stochastic.randn_antithetic</a></li>
 <li class="toctree-l2"><a class="reference internal" href="generated/pfhedge.stochastic.randn_sobol_boxmuller.html">pfhedge.stochastic.randn_sobol_boxmuller</a></li>
 </ul>
@@ -322,7 +328,7 @@
           
 <section class="genindex-section">
   <h1 id="index">Index</h1>
-  <div class="genindex-jumpbox"><a href="#A"><strong>A</strong></a> | <a href="#B"><strong>B</strong></a> | <a href="#C"><strong>C</strong></a> | <a href="#D"><strong>D</strong></a> | <a href="#E"><strong>E</strong></a> | <a href="#F"><strong>F</strong></a> | <a href="#G"><strong>G</strong></a> | <a href="#H"><strong>H</strong></a> | <a href="#I"><strong>I</strong></a> | <a href="#L"><strong>L</strong></a> | <a href="#M"><strong>M</strong></a> | <a href="#N"><strong>N</strong></a> | <a href="#O"><strong>O</strong></a> | <a href="#P"><strong>P</strong></a> | <a href="#R"><strong>R</strong></a> | <a href="#S"><strong>S</strong></a> | <a href="#T"><strong>T</strong></a> | <a href="#U"><strong>U</strong></a> | <a href="#V"><strong>V</strong></a> | <a href="#W"><strong>W</strong></a> | <a href="#Z"><strong>Z</strong></a></div>
+  <div class="genindex-jumpbox"><a href="#A"><strong>A</strong></a> | <a href="#B"><strong>B</strong></a> | <a href="#C"><strong>C</strong></a> | <a href="#D"><strong>D</strong></a> | <a href="#E"><strong>E</strong></a> | <a href="#F"><strong>F</strong></a> | <a href="#G"><strong>G</strong></a> | <a href="#H"><strong>H</strong></a> | <a href="#I"><strong>I</strong></a> | <a href="#L"><strong>L</strong></a> | <a href="#M"><strong>M</strong></a> | <a href="#N"><strong>N</strong></a> | <a href="#O"><strong>O</strong></a> | <a href="#P"><strong>P</strong></a> | <a href="#Q"><strong>Q</strong></a> | <a href="#R"><strong>R</strong></a> | <a href="#S"><strong>S</strong></a> | <a href="#T"><strong>T</strong></a> | <a href="#U"><strong>U</strong></a> | <a href="#V"><strong>V</strong></a> | <a href="#W"><strong>W</strong></a> | <a href="#Z"><strong>Z</strong></a></div>
 </section>
 <section id="A" class="genindex-section">
   <h2>A</h2>
@@ -494,6 +500,10 @@
           <li><a href="generated/pfhedge.instruments.HestonStock.html#pfhedge.instruments.HestonStock.default_init_state">(pfhedge.instruments.HestonStock property)</a>
 </li>
           <li><a href="generated/pfhedge.instruments.LocalVolatilityStock.html#pfhedge.instruments.LocalVolatilityStock.default_init_state">(pfhedge.instruments.LocalVolatilityStock property)</a>
+</li>
+          <li><a href="generated/pfhedge.instruments.MertonJumpStock.html#pfhedge.instruments.MertonJumpStock.default_init_state">(pfhedge.instruments.MertonJumpStock property)</a>
+</li>
+          <li><a href="generated/pfhedge.instruments.RoughBergomiStock.html#pfhedge.instruments.RoughBergomiStock.default_init_state">(pfhedge.instruments.RoughBergomiStock property)</a>
 </li>
           <li><a href="generated/pfhedge.instruments.VasicekRate.html#pfhedge.instruments.VasicekRate.default_init_state">(pfhedge.instruments.VasicekRate property)</a>
 </li>
@@ -682,13 +692,17 @@
 </li>
         <li><a href="generated/pfhedge.stochastic.generate_cir.html#pfhedge.stochastic.generate_cir">generate_cir() (in module pfhedge.stochastic)</a>
 </li>
-    </ul></td>
-    <td style="width: 33%; vertical-align: top;"><ul>
         <li><a href="generated/pfhedge.stochastic.generate_geometric_brownian.html#pfhedge.stochastic.generate_geometric_brownian">generate_geometric_brownian() (in module pfhedge.stochastic)</a>
 </li>
+    </ul></td>
+    <td style="width: 33%; vertical-align: top;"><ul>
         <li><a href="generated/pfhedge.stochastic.generate_heston.html#pfhedge.stochastic.generate_heston">generate_heston() (in module pfhedge.stochastic)</a>
 </li>
         <li><a href="generated/pfhedge.stochastic.generate_local_volatility_process.html#pfhedge.stochastic.generate_local_volatility_process">generate_local_volatility_process() (in module pfhedge.stochastic)</a>
+</li>
+        <li><a href="generated/pfhedge.stochastic.generate_merton_jump.html#pfhedge.stochastic.generate_merton_jump">generate_merton_jump() (in module pfhedge.stochastic)</a>
+</li>
+        <li><a href="generated/pfhedge.stochastic.generate_rough_bergomi.html#pfhedge.stochastic.generate_rough_bergomi">generate_rough_bergomi() (in module pfhedge.stochastic)</a>
 </li>
         <li><a href="generated/pfhedge.stochastic.generate_vasicek.html#pfhedge.stochastic.generate_vasicek">generate_vasicek() (in module pfhedge.stochastic)</a>
 </li>
@@ -834,12 +848,16 @@
 </li>
         <li><a href="generated/pfhedge.features.MaxMoneyness.html#pfhedge.features.MaxMoneyness">MaxMoneyness (class in pfhedge.features)</a>
 </li>
-        <li><a href="generated/pfhedge.features.ModuleOutput.html#pfhedge.features.ModuleOutput">ModuleOutput (class in pfhedge.features)</a>
+        <li><a href="generated/pfhedge.instruments.MertonJumpStock.html#pfhedge.instruments.MertonJumpStock">MertonJumpStock (class in pfhedge.instruments)</a>
 </li>
-        <li><a href="generated/pfhedge.features.Moneyness.html#pfhedge.features.Moneyness">Moneyness (class in pfhedge.features)</a>
+        <li><a href="generated/pfhedge.instruments.MertonJumpStock.html#id0">MertonJumpStock.to() (in module pfhedge.instruments)</a>, <a href="generated/pfhedge.instruments.MertonJumpStock.html#id1">[1]</a>, <a href="generated/pfhedge.instruments.MertonJumpStock.html#id2">[2]</a>
+</li>
+        <li><a href="generated/pfhedge.features.ModuleOutput.html#pfhedge.features.ModuleOutput">ModuleOutput (class in pfhedge.features)</a>
 </li>
     </ul></td>
     <td style="width: 33%; vertical-align: top;"><ul>
+        <li><a href="generated/pfhedge.features.Moneyness.html#pfhedge.features.Moneyness">Moneyness (class in pfhedge.features)</a>
+</li>
         <li><a href="generated/pfhedge.instruments.AmericanBinaryOption.html#pfhedge.instruments.AmericanBinaryOption.moneyness">moneyness() (pfhedge.instruments.AmericanBinaryOption method)</a>
 
         <ul>
@@ -920,6 +938,20 @@
   </tr></table>
 </section>
 
+<section id="Q" class="genindex-section">
+  <h2>Q</h2>
+  <table style="width: 100%" class="indextable genindextable"><tr>
+    <td style="width: 33%; vertical-align: top;"><ul>
+        <li><a href="generated/pfhedge.nn.functional.quadratic_cvar.html#pfhedge.nn.functional.quadratic_cvar">quadratic_cvar() (in module pfhedge.nn.functional)</a>
+</li>
+    </ul></td>
+    <td style="width: 33%; vertical-align: top;"><ul>
+        <li><a href="generated/pfhedge.nn.QuadraticCVaR.html#pfhedge.nn.QuadraticCVaR">QuadraticCVaR (class in pfhedge.nn)</a>
+</li>
+    </ul></td>
+  </tr></table>
+</section>
+
 <section id="R" class="genindex-section">
   <h2>R</h2>
   <table style="width: 100%" class="indextable genindextable"><tr>
@@ -928,13 +960,17 @@
 </li>
         <li><a href="generated/pfhedge.stochastic.randn_sobol_boxmuller.html#pfhedge.stochastic.randn_sobol_boxmuller">randn_sobol_boxmuller() (in module pfhedge.stochastic)</a>
 </li>
-    </ul></td>
-    <td style="width: 33%; vertical-align: top;"><ul>
         <li><a href="generated/pfhedge.nn.functional.realized_variance.html#pfhedge.nn.functional.realized_variance">realized_variance() (in module pfhedge.nn.functional)</a>
 </li>
+    </ul></td>
+    <td style="width: 33%; vertical-align: top;"><ul>
         <li><a href="generated/pfhedge.nn.functional.realized_volatility.html#pfhedge.nn.functional.realized_volatility">realized_volatility() (in module pfhedge.nn.functional)</a>
 </li>
         <li><a href="generated/pfhedge.instruments.BasePrimary.html#pfhedge.instruments.BasePrimary.register_buffer">register_buffer() (pfhedge.instruments.BasePrimary method)</a>
+</li>
+        <li><a href="generated/pfhedge.instruments.RoughBergomiStock.html#pfhedge.instruments.RoughBergomiStock">RoughBergomiStock (class in pfhedge.instruments)</a>
+</li>
+        <li><a href="generated/pfhedge.instruments.RoughBergomiStock.html#id0">RoughBergomiStock.to() (in module pfhedge.instruments)</a>, <a href="generated/pfhedge.instruments.RoughBergomiStock.html#id1">[1]</a>, <a href="generated/pfhedge.instruments.RoughBergomiStock.html#id2">[2]</a>
 </li>
     </ul></td>
   </tr></table>
@@ -968,6 +1004,10 @@
           <li><a href="generated/pfhedge.instruments.LocalVolatilityStock.html#pfhedge.instruments.LocalVolatilityStock.simulate">(pfhedge.instruments.LocalVolatilityStock method)</a>
 </li>
           <li><a href="generated/pfhedge.instruments.LookbackOption.html#pfhedge.instruments.LookbackOption.simulate">(pfhedge.instruments.LookbackOption method)</a>
+</li>
+          <li><a href="generated/pfhedge.instruments.MertonJumpStock.html#pfhedge.instruments.MertonJumpStock.simulate">(pfhedge.instruments.MertonJumpStock method)</a>
+</li>
+          <li><a href="generated/pfhedge.instruments.RoughBergomiStock.html#pfhedge.instruments.RoughBergomiStock.simulate">(pfhedge.instruments.RoughBergomiStock method)</a>
 </li>
           <li><a href="generated/pfhedge.instruments.VarianceSwap.html#pfhedge.instruments.VarianceSwap.simulate">(pfhedge.instruments.VarianceSwap method)</a>
 </li>
@@ -1045,6 +1085,10 @@
 </li>
           <li><a href="generated/pfhedge.instruments.LookbackOption.html#pfhedge.instruments.LookbackOption.to">(pfhedge.instruments.LookbackOption method)</a>
 </li>
+          <li><a href="generated/pfhedge.instruments.MertonJumpStock.html#pfhedge.instruments.MertonJumpStock.to">(pfhedge.instruments.MertonJumpStock method)</a>
+</li>
+          <li><a href="generated/pfhedge.instruments.RoughBergomiStock.html#pfhedge.instruments.RoughBergomiStock.to">(pfhedge.instruments.RoughBergomiStock method)</a>
+</li>
           <li><a href="generated/pfhedge.instruments.VarianceSwap.html#pfhedge.instruments.VarianceSwap.to">(pfhedge.instruments.VarianceSwap method)</a>
 </li>
           <li><a href="generated/pfhedge.instruments.VasicekRate.html#pfhedge.instruments.VasicekRate.to">(pfhedge.instruments.VasicekRate method)</a>
@@ -1101,6 +1145,8 @@
         <ul>
           <li><a href="generated/pfhedge.instruments.LocalVolatilityStock.html#pfhedge.instruments.LocalVolatilityStock.variance">(pfhedge.instruments.LocalVolatilityStock property)</a>
 </li>
+          <li><a href="generated/pfhedge.instruments.MertonJumpStock.html#pfhedge.instruments.MertonJumpStock.variance">(pfhedge.instruments.MertonJumpStock property)</a>
+</li>
         </ul></li>
         <li><a href="generated/pfhedge.instruments.VarianceSwap.html#pfhedge.instruments.VarianceSwap">VarianceSwap (class in pfhedge.instruments)</a>
 </li>
@@ -1130,6 +1176,10 @@
 
         <ul>
           <li><a href="generated/pfhedge.instruments.HestonStock.html#pfhedge.instruments.HestonStock.volatility">(pfhedge.instruments.HestonStock property)</a>
+</li>
+          <li><a href="generated/pfhedge.instruments.MertonJumpStock.html#pfhedge.instruments.MertonJumpStock.volatility">(pfhedge.instruments.MertonJumpStock property)</a>
+</li>
+          <li><a href="generated/pfhedge.instruments.RoughBergomiStock.html#pfhedge.instruments.RoughBergomiStock.volatility">(pfhedge.instruments.RoughBergomiStock property)</a>
 </li>
         </ul></li>
     </ul></td>

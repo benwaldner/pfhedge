@@ -176,6 +176,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../../../generated/pfhedge.nn.EntropicLoss.html">EntropicLoss</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../../generated/pfhedge.nn.EntropicRiskMeasure.html">EntropicRiskMeasure</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../../generated/pfhedge.nn.ExpectedShortfall.html">ExpectedShortfall</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../generated/pfhedge.nn.QuadraticCVaR.html">QuadraticCVaR</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../../generated/pfhedge.nn.IsoelasticLoss.html">IsoelasticLoss</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../../generated/pfhedge.nn.MultiLayerPerceptron.html">MultiLayerPerceptron</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../../generated/pfhedge.nn.Naked.html">Naked</a></li>
@@ -195,6 +196,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../../../generated/pfhedge.nn.functional.entropic_risk_measure.html">pfhedge.nn.functional.entropic_risk_measure</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../../generated/pfhedge.nn.functional.expected_shortfall.html">pfhedge.nn.functional.expected_shortfall</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../../generated/pfhedge.nn.functional.value_at_risk.html">pfhedge.nn.functional.value_at_risk</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../generated/pfhedge.nn.functional.quadratic_cvar.html">pfhedge.nn.functional.quadratic_cvar</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../../generated/pfhedge.nn.functional.bs_european_price.html">pfhedge.nn.functional.bs_european_price</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../../generated/pfhedge.nn.functional.bs_european_delta.html">pfhedge.nn.functional.bs_european_delta</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../../generated/pfhedge.nn.functional.bs_european_gamma.html">pfhedge.nn.functional.bs_european_gamma</a></li>
@@ -238,6 +240,8 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../../../generated/pfhedge.instruments.BrownianStock.html">BrownianStock</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../../generated/pfhedge.instruments.HestonStock.html">HestonStock</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../../generated/pfhedge.instruments.LocalVolatilityStock.html">LocalVolatilityStock</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../generated/pfhedge.instruments.MertonJumpStock.html">MertonJumpStock</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../generated/pfhedge.instruments.RoughBergomiStock.html">RoughBergomiStock</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../../generated/pfhedge.instruments.CIRRate.html">CIRRate</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../../generated/pfhedge.instruments.VasicekRate.html">VasicekRate</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../../generated/pfhedge.instruments.AmericanBinaryOption.html">AmericanBinaryOption</a></li>
@@ -255,6 +259,8 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../../../generated/pfhedge.stochastic.generate_heston.html">pfhedge.stochastic.generate_heston</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../../generated/pfhedge.stochastic.generate_local_volatility_process.html">pfhedge.stochastic.generate_local_volatility_process</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../../generated/pfhedge.stochastic.generate_vasicek.html">pfhedge.stochastic.generate_vasicek</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../generated/pfhedge.stochastic.generate_merton_jump.html">pfhedge.stochastic.generate_merton_jump</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../generated/pfhedge.stochastic.generate_rough_bergomi.html">pfhedge.stochastic.generate_rough_bergomi</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../../generated/pfhedge.stochastic.randn_antithetic.html">pfhedge.stochastic.randn_antithetic</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../../generated/pfhedge.stochastic.randn_sobol_boxmuller.html">pfhedge.stochastic.randn_sobol_boxmuller</a></li>
 </ul>
@@ -321,31 +327,27 @@
         </div>
         <article role="main">
           <h1>Source code for pfhedge.nn.modules.bs.lookback</h1><div class="highlight"><pre>
-<span></span><span class="kn">from</span> <span class="nn">typing</span> <span class="kn">import</span> <span class="n">List</span>
-<span class="kn">from</span> <span class="nn">typing</span> <span class="kn">import</span> <span class="n">Optional</span>
+<span></span><span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">List</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Optional</span>
 
-<span class="kn">import</span> <span class="nn">torch</span>
-<span class="kn">from</span> <span class="nn">torch</span> <span class="kn">import</span> <span class="n">Tensor</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">torch</span><span class="w"> </span><span class="kn">import</span> <span class="n">Tensor</span>
 
-<span class="kn">from</span> <span class="nn">pfhedge._utils.bisect</span> <span class="kn">import</span> <span class="n">find_implied_volatility</span>
-<span class="kn">from</span> <span class="nn">pfhedge._utils.doc</span> <span class="kn">import</span> <span class="n">_set_attr_and_docstring</span>
-<span class="kn">from</span> <span class="nn">pfhedge._utils.doc</span> <span class="kn">import</span> <span class="n">_set_docstring</span>
-<span class="kn">from</span> <span class="nn">pfhedge._utils.str</span> <span class="kn">import</span> <span class="n">_format_float</span>
-<span class="kn">from</span> <span class="nn">pfhedge.instruments</span> <span class="kn">import</span> <span class="n">LookbackOption</span>
-<span class="kn">from</span> <span class="nn">pfhedge.nn.functional</span> <span class="kn">import</span> <span class="n">bs_lookback_delta</span>
-<span class="kn">from</span> <span class="nn">pfhedge.nn.functional</span> <span class="kn">import</span> <span class="n">bs_lookback_gamma</span>
-<span class="kn">from</span> <span class="nn">pfhedge.nn.functional</span> <span class="kn">import</span> <span class="n">bs_lookback_price</span>
-<span class="kn">from</span> <span class="nn">pfhedge.nn.functional</span> <span class="kn">import</span> <span class="n">bs_lookback_theta</span>
-<span class="kn">from</span> <span class="nn">pfhedge.nn.functional</span> <span class="kn">import</span> <span class="n">bs_lookback_vega</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pfhedge._utils.bisect</span><span class="w"> </span><span class="kn">import</span> <span class="n">find_implied_volatility</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pfhedge._utils.doc</span><span class="w"> </span><span class="kn">import</span> <span class="n">_set_attr_and_docstring</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pfhedge._utils.doc</span><span class="w"> </span><span class="kn">import</span> <span class="n">_set_docstring</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pfhedge._utils.str</span><span class="w"> </span><span class="kn">import</span> <span class="n">_format_float</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pfhedge.instruments</span><span class="w"> </span><span class="kn">import</span> <span class="n">LookbackOption</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pfhedge.nn.functional</span><span class="w"> </span><span class="kn">import</span> <span class="n">bs_lookback_price</span>
 
-<span class="kn">from</span> <span class="nn">._base</span> <span class="kn">import</span> <span class="n">BSModuleMixin</span>
-<span class="kn">from</span> <span class="nn">._base</span> <span class="kn">import</span> <span class="n">acquire_params_from_derivative_0</span>
-<span class="kn">from</span> <span class="nn">._base</span> <span class="kn">import</span> <span class="n">acquire_params_from_derivative_2</span>
-<span class="kn">from</span> <span class="nn">.black_scholes</span> <span class="kn">import</span> <span class="n">BlackScholesModuleFactory</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">._base</span><span class="w"> </span><span class="kn">import</span> <span class="n">BSModuleMixin</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">._base</span><span class="w"> </span><span class="kn">import</span> <span class="n">acquire_params_from_derivative_0</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">._base</span><span class="w"> </span><span class="kn">import</span> <span class="n">acquire_params_from_derivative_2</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.black_scholes</span><span class="w"> </span><span class="kn">import</span> <span class="n">BlackScholesModuleFactory</span>
 
 
-<div class="viewcode-block" id="BSLookbackOption"><a class="viewcode-back" href="../../../../../generated/pfhedge.nn.BSLookbackOption.html#pfhedge.nn.BSLookbackOption">[docs]</a><span class="k">class</span> <span class="nc">BSLookbackOption</span><span class="p">(</span><span class="n">BSModuleMixin</span><span class="p">):</span>
-    <span class="sd">"""Black-Scholes formula for a lookback option with a fixed strike.</span>
+<div class="viewcode-block" id="BSLookbackOption"><a class="viewcode-back" href="../../../../../generated/pfhedge.nn.BSLookbackOption.html#pfhedge.nn.BSLookbackOption">[docs]</a><span class="k">class</span><span class="w"> </span><span class="nc">BSLookbackOption</span><span class="p">(</span><span class="n">BSModuleMixin</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Black-Scholes formula for a lookback option with a fixed strike.</span>
 
 <span class="sd">    Note:</span>
 <span class="sd">        - The formulas are for continuous monitoring while</span>
@@ -393,7 +395,7 @@
 <span class="sd">                [1.0515]])</span>
 <span class="sd">    """</span>
 
-    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
         <span class="n">call</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
         <span class="n">strike</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.0</span><span class="p">,</span>
@@ -410,8 +412,8 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">derivative</span> <span class="o">=</span> <span class="n">derivative</span>
 
 <div class="viewcode-block" id="BSLookbackOption.from_derivative"><a class="viewcode-back" href="../../../../../generated/pfhedge.nn.BSLookbackOption.html#pfhedge.nn.BSLookbackOption.from_derivative">[docs]</a>    <span class="nd">@classmethod</span>
-    <span class="k">def</span> <span class="nf">from_derivative</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">derivative</span><span class="p">):</span>
-        <span class="sd">"""Initialize a module from a derivative.</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">from_derivative</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">derivative</span><span class="p">:</span> <span class="n">LookbackOption</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="s2">"BSLookbackOption"</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Initialize a module from a derivative.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            derivative (:class:`pfhedge.instruments.LookbackOption`):</span>
@@ -433,22 +435,22 @@
             <span class="n">call</span><span class="o">=</span><span class="n">derivative</span><span class="o">.</span><span class="n">call</span><span class="p">,</span> <span class="n">strike</span><span class="o">=</span><span class="n">derivative</span><span class="o">.</span><span class="n">strike</span><span class="p">,</span> <span class="n">derivative</span><span class="o">=</span><span class="n">derivative</span>
         <span class="p">)</span></div>
 
-    <span class="k">def</span> <span class="nf">extra_repr</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">extra_repr</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
         <span class="n">params</span> <span class="o">=</span> <span class="p">[]</span>
         <span class="n">params</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"strike="</span> <span class="o">+</span> <span class="n">_format_float</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">strike</span><span class="p">))</span>
         <span class="k">return</span> <span class="s2">", "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">params</span><span class="p">)</span>
 
-<div class="viewcode-block" id="BSLookbackOption.inputs"><a class="viewcode-back" href="../../../../../generated/pfhedge.nn.BSLookbackOption.html#pfhedge.nn.BSLookbackOption.inputs">[docs]</a>    <span class="k">def</span> <span class="nf">inputs</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+<div class="viewcode-block" id="BSLookbackOption.inputs"><a class="viewcode-back" href="../../../../../generated/pfhedge.nn.BSLookbackOption.html#pfhedge.nn.BSLookbackOption.inputs">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">inputs</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
         <span class="k">return</span> <span class="p">[</span><span class="s2">"log_moneyness"</span><span class="p">,</span> <span class="s2">"max_log_moneyness"</span><span class="p">,</span> <span class="s2">"time_to_maturity"</span><span class="p">,</span> <span class="s2">"volatility"</span><span class="p">]</span></div>
 
-<div class="viewcode-block" id="BSLookbackOption.price"><a class="viewcode-back" href="../../../../../generated/pfhedge.nn.BSLookbackOption.html#pfhedge.nn.BSLookbackOption.price">[docs]</a>    <span class="k">def</span> <span class="nf">price</span><span class="p">(</span>
+<div class="viewcode-block" id="BSLookbackOption.price"><a class="viewcode-back" href="../../../../../generated/pfhedge.nn.BSLookbackOption.html#pfhedge.nn.BSLookbackOption.price">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">price</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
         <span class="n">log_moneyness</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Tensor</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
         <span class="n">max_log_moneyness</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Tensor</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
         <span class="n">time_to_maturity</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Tensor</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
         <span class="n">volatility</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Tensor</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tensor</span><span class="p">:</span>
-        <span class="sa">r</span><span class="sd">"""Returns price of the derivative.</span>
+<span class="w">        </span><span class="sa">r</span><span class="sd">"""Returns price of the derivative.</span>
 
 <span class="sd">        The price is given by:</span>
 
@@ -509,7 +511,7 @@
         <span class="p">)</span></div>
 
 <div class="viewcode-block" id="BSLookbackOption.delta"><a class="viewcode-back" href="../../../../../generated/pfhedge.nn.BSLookbackOption.html#pfhedge.nn.BSLookbackOption.delta">[docs]</a>    <span class="nd">@torch</span><span class="o">.</span><span class="n">enable_grad</span><span class="p">()</span>
-    <span class="k">def</span> <span class="nf">delta</span><span class="p">(</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">delta</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
         <span class="n">log_moneyness</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Tensor</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
         <span class="n">max_log_moneyness</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Tensor</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
@@ -517,7 +519,7 @@
         <span class="n">volatility</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Tensor</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
         <span class="n">create_graph</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tensor</span><span class="p">:</span>
-        <span class="sd">"""Returns delta of the derivative.</span>
+<span class="w">        </span><span class="sd">"""Returns delta of the derivative.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            log_moneyness (torch.Tensor, optional): Log moneyness of the underlying asset.</span>
@@ -563,14 +565,14 @@
         <span class="p">)</span></div>
 
 <div class="viewcode-block" id="BSLookbackOption.gamma"><a class="viewcode-back" href="../../../../../generated/pfhedge.nn.BSLookbackOption.html#pfhedge.nn.BSLookbackOption.gamma">[docs]</a>    <span class="nd">@torch</span><span class="o">.</span><span class="n">enable_grad</span><span class="p">()</span>
-    <span class="k">def</span> <span class="nf">gamma</span><span class="p">(</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">gamma</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
         <span class="n">log_moneyness</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Tensor</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
         <span class="n">max_log_moneyness</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Tensor</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
         <span class="n">time_to_maturity</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Tensor</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
         <span class="n">volatility</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Tensor</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tensor</span><span class="p">:</span>
-        <span class="sd">"""Returns gamma of the derivative.</span>
+<span class="w">        </span><span class="sd">"""Returns gamma of the derivative.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            log_moneyness (torch.Tensor, optional): Log moneyness of the underlying asset.</span>
@@ -614,14 +616,14 @@
         <span class="p">)</span></div>
 
 <div class="viewcode-block" id="BSLookbackOption.vega"><a class="viewcode-back" href="../../../../../generated/pfhedge.nn.BSLookbackOption.html#pfhedge.nn.BSLookbackOption.vega">[docs]</a>    <span class="nd">@torch</span><span class="o">.</span><span class="n">enable_grad</span><span class="p">()</span>
-    <span class="k">def</span> <span class="nf">vega</span><span class="p">(</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">vega</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
         <span class="n">log_moneyness</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Tensor</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
         <span class="n">max_log_moneyness</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Tensor</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
         <span class="n">time_to_maturity</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Tensor</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
         <span class="n">volatility</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Tensor</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tensor</span><span class="p">:</span>
-        <span class="sd">"""Returns vega of the derivative.</span>
+<span class="w">        </span><span class="sd">"""Returns vega of the derivative.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            log_moneyness (torch.Tensor, optional): Log moneyness of the underlying asset.</span>
@@ -665,14 +667,14 @@
         <span class="p">)</span></div>
 
 <div class="viewcode-block" id="BSLookbackOption.theta"><a class="viewcode-back" href="../../../../../generated/pfhedge.nn.BSLookbackOption.html#pfhedge.nn.BSLookbackOption.theta">[docs]</a>    <span class="nd">@torch</span><span class="o">.</span><span class="n">enable_grad</span><span class="p">()</span>
-    <span class="k">def</span> <span class="nf">theta</span><span class="p">(</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">theta</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
         <span class="n">log_moneyness</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Tensor</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
         <span class="n">max_log_moneyness</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Tensor</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
         <span class="n">time_to_maturity</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Tensor</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
         <span class="n">volatility</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Tensor</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tensor</span><span class="p">:</span>
-        <span class="sd">"""Returns theta of the derivative.</span>
+<span class="w">        </span><span class="sd">"""Returns theta of the derivative.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            log_moneyness (torch.Tensor, optional): Log moneyness of the underlying asset.</span>
@@ -716,7 +718,7 @@
             <span class="n">volatility</span><span class="o">=</span><span class="n">volatility</span><span class="p">,</span>
         <span class="p">)</span></div>
 
-<div class="viewcode-block" id="BSLookbackOption.implied_volatility"><a class="viewcode-back" href="../../../../../generated/pfhedge.nn.BSLookbackOption.html#pfhedge.nn.BSLookbackOption.implied_volatility">[docs]</a>    <span class="k">def</span> <span class="nf">implied_volatility</span><span class="p">(</span>
+<div class="viewcode-block" id="BSLookbackOption.implied_volatility"><a class="viewcode-back" href="../../../../../generated/pfhedge.nn.BSLookbackOption.html#pfhedge.nn.BSLookbackOption.implied_volatility">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">implied_volatility</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
         <span class="n">log_moneyness</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Tensor</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
         <span class="n">max_log_moneyness</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Tensor</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
@@ -724,7 +726,7 @@
         <span class="n">price</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Tensor</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
         <span class="n">precision</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1e-6</span><span class="p">,</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tensor</span><span class="p">:</span>
-        <span class="sd">"""Returns implied volatility of the derivative.</span>
+<span class="w">        </span><span class="sd">"""Returns implied volatility of the derivative.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            log_moneyness (torch.Tensor, optional): Log moneyness of the underlying asset.</span>
